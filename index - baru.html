@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RapiMakalah - Rapikan Makalah Otomatis</title>
+<style>
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:15px} .box{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)} h1{text-align:center;color:#1a73e8} h1 span{color:#ff6b00} textarea{width:100%;height:180px;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px} button{width:100%;padding:13px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:16px;margin-top:10px} .btn-blue{background:#1a73e8;color:#fff} .btn-green{background:#25D366;color:#fff} .btn-gold{background:#ffc107;color:#000} #preview{border:1px dashed #aaa;padding:15px;min-height:150px;margin-top:15px;white-space:pre-wrap;background:#fafafa;border-radius:8px} .prem{background:#fff8e1;border:2px solid #ffc107;padding:15px;border-radius:10px;margin-top:15px;text-align:center} .prem input{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin-top:8px;text-align:center;font-weight:bold} .pay{background:#e8f5e9;padding:12px;border-radius:8px;margin-top:10px;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📄 Rapi<span>Makalah</span></h1>
+<p style="text-align:center;color:#555">Paste makalah berantakan -> Jadi rapi otomatis!</p>
+
+<textarea id="input" placeholder="Paste makalah lu di sini min..."></textarea>
+<button class="btn-blue" onclick="rapikan()">✨ RAPIKAN SEKARANG</button>
+
+<div id="preview">Hasil rapihnya muncul di sini...</div>
+
+<div class="prem">
+<h3>🔒 PREMIUM - Download Word</h3>
+<p style="font-size:14px">Biar bisa download .docx rapi, unlock dulu 15rb aja!</p>
+<input id="kode" placeholder="Masukin Kode Premium">
+<button class="btn-gold" onclick="unlock()">🔓 UNLOCK PREMIUM</button>
+<button class="btn-green" onclick="downloadWord()" id="btnDL" style="display:none">⬇️ DOWNLOAD WORD (.DOCX)</button>
+<div class="pay">
+<b>Cara Beli:</b><br>
+1. Transfer <b>15.000</b> ke DANA: <b>0895-0582-3008</b><br>
+2. Kirim bukti ke WA, nanti dikasih kode.<br>
+<a href="https://wa.me/6289505823008?text=Halo%20min,%20mau%20beli%20Premium%20RapiMakalah" target="_blank" style="display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px">💬 BELI VIA WHATSAPP</a>
+</div>
+</div>
+</div>
+
+<script>
+let hasilRapi = "";
+function rapikan(){
+  let t = document.getElementById('input').value;
+  if(!t.trim()){alert('Paste dulu makalahnya min!');return;}
+  hasilRapi = t.replace(/\n{3,}/g,'\n\n').trim();
+  document.getElementById('preview').innerText = hasilRapi;
+}
+function unlock(){
+  let k = document.getElementById('kode').value.trim().toUpperCase();
+  if(k === 'RAPI-8899'){
+    alert('Berhasil! Premium Aktif!');
+    document.getElementById('btnDL').style.display='block';
+  } else {
+    alert('Kode salah! Beli dulu di WA ya min.');
+  }
+}
+function downloadWord(){
+  if(!hasilRapi){alert('Rapikan dulu!');return;}
+  let html = '<html><body><pre style="font-family:Times New Roman;font-size:12pt">'+hasilRapi.replace(/</g,'&lt;')+'</pre></body></html>';
+  let blob = new Blob(['\ufeff', html], {type:'application/msword'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Makalah-Rapi.doc';
+  a.click();
+}
+</script>
+</body>
+</html>
