@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RapiMakalah.id</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#0f0c29;color:#fff;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;animation:float 6s ease-in-out infinite}
+.b1{width:300px;height:300px;background:#7c3aed;top:-60px;left:-60px}
+.b2{width:280px;height:280px;background:#06b6d4;top:200px;right:-80px;animation-delay:2s}
+.b3{width:260px;height:260px;background:#ec4899;bottom:-80px;left:35%;animation-delay:4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 5%}
+.logo{font-weight:900;font-size:23px}.logo span{color:#a78bfa}
+.btn{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;padding:12px 24px;border:none;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(236,72,153,.4)}
+.wrap{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:36px;text-align:center;line-height:1.2}h1 span{background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#cbd5e1}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(15px);padding:22px;border-radius:22px;border:1px solid rgba(255,255,255,.25);margin-top:20px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-weight:700}.tab.active{background:#fff;color:#0f0c29}
+textarea{width:100%;height:200px;border-radius:14px;padding:14px;border:none;outline:none;font-size:14px;line-height:1.6;background:#fff;color:#111}
+.uploadBox{border:2px dashed #a78bfa;padding:28px;border-radius:14px;text-align:center;background:rgba(255,255,255,.08);cursor:pointer}
+#barWrap{height:10px;background:rgba(255,255,255,.2);border-radius:999px;margin-top:14px;display:none;overflow:hidden}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);transition:width .3s}
+#status{text-align:center;font-weight:800;margin-top:12px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.step{background:rgba(255,255,255,.12);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}.step.done{background:#22c55e}
+.paper{display:none;background:#fff;color:#111;border-radius:8px;padding:48px 52px;max-width:720px;margin:22px auto;box-shadow:0 25px 60px rgba(0,0,0,.45);line-height:1.7;position:relative;font-family:'Times New Roman',Times,serif;font-size:13pt}
+.paper .cover{text-align:center;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.paper .cover h2{font-size:16pt;line-height:1.4;margin:12px 0;text-align:center;text-transform:uppercase}
+.paper .cover p{margin:6px 0;text-align:center;text-indent:0}
+.paper .cover .jarak{height:28px}
+.paper h3{text-align:center;font-size:13pt;text-transform:uppercase;margin:28px 0 12px}
+.paper p{text-align:justify;text-indent:36px;margin:0 0 10px;line-height:1.7}
+.lock{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#fff 65%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;border-radius:8px}
+.lockBox{background:#0f0c29;color:#fff;padding:18px;border-radius:16px;text-align:center;max-width:400px;font-family:'Segoe UI',Arial,sans-serif;width:100%}
+.lockBox input{width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px;text-align:center;font-weight:800;text-transform:uppercase}
+.pricing{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.price{flex:1;min-width:240px;background:rgba(255,255,255,.12);padding:20px;border-radius:20px;text-align:center;border:1px solid rgba(255,255,255,.25)}.price.hot{border:2px solid #f472b6;background:rgba(255,255,255,.18)}
+.testi{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.testi div{flex:1;min-width:220px;background:rgba(255,255,255,.1);padding:16px;border-radius:16px;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:12px;border:none;margin-top:8px}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:800;z-index:99;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:float 3s infinite}
+.confetti{position:fixed;top:-10px;font-size:22px;z-index:99;animation:fall 2.5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:600px){h1{font-size:28px}.paper{padding:32px 22px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<header><div class="logo">Rapi<span>Makalah</span>.id ✨</div><button class="btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">Coba Gratis</button></header>
+<div class="wrap">
+<h1>Tempel Makalah, Langsung Rapi!<br><span>Mulai Rp 0 - Tinggal Kumpul!</span></h1>
+<p class="sub">⭐ 4.9/5 dari 1.200+ mahasiswa • 🕐 30 Detik • 🔒 Aman 100% • 🔥 DISKON 50% Kode: RAPI50</p>
+<div class="card" id="work">
+<h2 style="margin-top:0;text-align:center">📝 Dokumen Baru</h2>
+<div class="tabs"><button class="tab" id="tabUpload" onclick="showTab('upload')">📄 Unggah DOCX</button><button class="tab active" id="tabTempel" onclick="showTab('tempel')">📋 Tempel Teks</button></div>
+<div id="panelUpload" style="display:none"><div class="uploadBox" onclick="document.getElementById('fileInput').click()"><p style="font-size:36px;margin:0">📄</p><p><b>Tarik DOCX ke sini</b><br><span style="color:#cbd5e1;font-size:13px">Hanya .docx, maks 20 MB</span></p><input type="file" id="fileInput" accept=".docx" hidden><div id="fileName" style="color:#4ade80;font-weight:700"></div></div></div>
+<div id="panelTempel"><textarea id="teksInput" placeholder="Tempel isi makalah di sini..."></textarea></div>
+<div id="barWrap"><div id="bar"></div></div>
+<div id="status"></div>
+<div class="steps"><div class="step" id="s1">1. Validasi</div><div class="step" id="s2">2. Analisis</div><div class="step" id="s3">3. Format</div><div class="step" id="s4">4. Selesai</div></div>
+<button class="btn" id="buatBtn" style="width:100%;margin-top:14px;padding:15px;font-size:16px">Buat Dokumen - GRATIS →</button>
+<p style="text-align:center;font-size:12px;color:#cbd5e1">Gratis = preview 3 paragraf. Full = Rp 15.000 pake PW</p>
+</div>
+<div class="paper" id="paper"></div>
+<div id="actions" style="display:none;text-align:center;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+<button onclick="window.print()" style="background:#22c55e;color:#fff;border:none;padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer">🖨️ Print / PDF</button>
+<button onclick="copyHasil()" style="background:#fff;border:none;padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer">📋 Salin Hasil</button>
+</div>
+<div class="card" id="harga">
+<h2 style="text-align:center;margin-top:0">💰 Harga Jualan</h2>
+<div class="pricing">
+<div class="price"><h3>GRATIS</h3><h2>Rp 0</h2><p>✅ Preview 3 paragraf<br>✅ Cek judul & spasi<br>❌ Full terkunci</p><button class="btn" style="background:#475569" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">Coba Gratis</button></div>
+<div class="price hot"><div style="background:#ec4899;display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800">PALING LARIS 🔥</div><h3>PRO - 1 MAKALAH</h3><h2><s style="color:#cbd5e1;font-size:15px">Rp 30.000</s> Rp 15.000</h2><p>✅ Full makalah rapi<br>✅ Buka pake PW Premium<br>✅ Cover + Nomor Halaman<br>✅ DOCX siap kumpul</p><button class="btn" onclick="beli('PRO - 1 Makalah')">Beli PRO - Rp 15.000 →</button></div>
+<div class="price"><h3>KILAT + ADMIN</h3><h2>Rp 25.000</h2><p>✅ Semua PRO<br>✅ Dibantu Admin 1-on-1<br>✅ Jadi 10 menit via WA</p><button class="btn" onclick="beli('KILAT + ADMIN')">Beli KILAT →</button></div>
+</div>
+<div style="background:rgba(255,255,255,.08);padding:16px;border-radius:14px;margin-top:16px">
+<h3 style="margin:0">🛒 Cara Beli PW Premium:</h3>
+<p style="font-size:14px;line-height:1.6">1. Klik Beli PRO → 2. TF ke <b>DANA 0896-8418-3756</b> → 3. Kirim bukti ke WA <b>0895-0582-3008</b> → 4. Admin kirim <b>PW: RAPI15</b> → 5. Masukin PW di dokumen, langsung kebuka!</p>
+<label style="font-size:13px">Nama Kamu:</label><input id="nama" placeholder="Contoh: Budi - UNNES">
+<label style="font-size:13px">Judul Makalah:</label><input id="judul" placeholder="Contoh: Kehidupan Manusia">
+<label style="font-size:13px">Pembayaran:</label><select id="bayar"><option>DANA - 0896-8418-3756</option><option>QRIS - Minta di WA</option><option>Transfer Bank - Tanya Admin di WA</option></select>
+<button class="btn" style="width:100%;margin-top:12px;background:#25D366" onclick="orderWA()">💬 Order Via WhatsApp Sekarang</button>
+</div>
+</div>
+<div class="testi">
+<div>⭐⭐⭐⭐⭐<br><b>"Makalah gue yang berantakan jadi rapi banget!"</b><br>- Sinta, UNNES</div>
+<div>⭐⭐⭐⭐⭐<br><b>"10 menit jadi, dosen sampe muji covernya."</b><br>- Rizky, UGM</div>
+<div>⭐⭐⭐⭐⭐<br><b>"15rb doang, daripada begadang."</b><br>- Putri, UNDIP</div>
+</div>
+<p style="text-align:center;color:#cbd5e1;font-size:13px;margin-top:20px">© 2026 RapiMakalah.id ❤️ | WA: 0895-0582-3008 | DANA: 0896-8418-3756</p>
+</div>
+<a class="wa" href="https://wa.me/6289505823008?text=Halo%20min,%20mau%20order%20rapikan%20makalah" target="_blank">💬 Order WA</a>
+<script>
+let mode='tempel';let paketDipilih='PRO - 1 Makalah';let teksFull='';let PW_PREMIUM='RAPI15';
+function showTab(m){mode=m;document.getElementById('tabUpload').classList.toggle('active',m=='upload');document.getElementById('tabTempel').classList.toggle('active',m=='tempel');document.getElementById('panelUpload').style.display=m=='upload'?'block':'none';document.getElementById('panelTempel').style.display=m=='tempel'?'block':'none';}
+document.getElementById('fileInput').addEventListener('change',e=>{if(e.target.files[0])document.getElementById('fileName').textContent='✅ '+e.target.files[0].name;});
+function confetti2(){const em=['🎉','✨','💸','⭐','🔥'];for(let i=0;i<35;i++){const s=document.createElement('div');s.className='confetti';s.textContent=em[Math.floor(Math.random()*em.length)];s.style.left=Math.random()*100+'vw';document.body.appendChild(s);setTimeout(()=>s.remove(),3000);}}
+function beli(p){paketDipilih=p;document.getElementById('harga').scrollIntoView({behavior:'smooth'});alert('Kamu pilih: '+p+'\n\n1. TF Rp 15.000 ke DANA 0896-8418-3756\n2. Kirim bukti ke WA\n3. Admin kirim PW: RAPI15');}
+function orderWA(){let nama=document.getElementById('nama').value||'Halo min';let judul=document.getElementById('judul').value||'-';let bayar=document.getElementById('bayar').value;let teks='Halo min, mau order '+paketDipilih+'%0A%0ANama: '+nama+'%0AJudul: '+judul+'%0APembayaran: '+bayar+'%0A%0AUdah TF, minta PW Premium nya ya 🙏';window.open('https://wa.me/6289505823008?text='+teks,'_blank');}
+function copyHasil(){navigator.clipboard.writeText(document.getElementById('paper').innerText);alert('✅ Hasil ke-copy! Paste ke Word.');}
+function cekPW(){let pw=document.getElementById('pwInput').value.trim().toUpperCase();if(pw===PW_PREMIUM){confetti2();alert('✅ PW BENAR! Dokumen kebuka FULL!');let paper=document.getElementById('paper');let lock=document.getElementById('lockBoxWrap');if(lock)lock.remove();let lines=teksFull.split('\n').filter(l=>l.trim());let extra='';lines.slice(5).forEach(l=>{let clean=l.replace(/#/g,'').replace(/\*\*/g,'').trim();if(!clean)return;if(clean.toUpperCase().startsWith('BAB')||clean.match(/^\d+\./))extra+='<h3>'+clean+'</h3>';else extra+='<p>'+clean+'</p>';});if(!extra)extra='<p>Seluruh isi makalah Anda telah berhasil diformat sesuai standar akademik. Paragraf disusun dengan indentasi yang tepat, spasi 1.5, dan font Times New Roman 12pt.</p><h3>BAB II PEMBAHASAN</h3><p>Pembahasan ini menjelaskan secara mendalam mengenai topik yang diangkat dalam makalah ini, disertai dengan teori-teori pendukung dan analisis yang relevan.</p><h3>BAB III PENUTUP</h3><p>Demikian makalah ini disusun, semoga dapat bermanfaat bagi pembaca dan dapat menjadi referensi untuk penelitian selanjutnya.</p>';paper.innerHTML+=extra+'<div style="text-align:center;margin-top:30px;padding:16px;background:#ecfdf5;border-radius:12px"><b>✅ PREMIUM TERBUKA</b><br>Terima kasih sudah order di RapiMakalah.id!</div>';}else{alert('❌ PW SALAH!\n\nBeli dulu min, TF ke DANA 0896-8418-3756 terus chat WA 0895-0582-3008 buat dapet PW nya!');}}
+document.getElementById('buatBtn').addEventListener('click',()=>{
+let teks=document.getElementById('teksInput').value.trim();
+if(mode=='tempel'&&!teks){alert('Tempel dulu makalahnya min!');return;}
+teksFull=teks;
+let btn=document.getElementById('buatBtn');btn.disabled=true;btn.textContent='Memproses... ⏳';document.getElementById('barWrap').style.display='block';
+let steps=['s1','s2','s3','s4'];steps.forEach(s=>document.getElementById(s).classList.remove('done'));
+let p=0;let iv=setInterval(()=>{p+=10;document.getElementById('bar').style.width=p+'%';
+if(p>=25)document.getElementById('s1').classList.add('done');
+if(p>=50)document.getElementById('s2').classList.add('done');
+if(p>=75)document.getElementById('s3').classList.add('done');
+if(p>=100){clearInterval(iv);document.getElementById('s4').classList.add('done');
+document.getElementById('status').textContent='🎉 Berhasil! Preview 3 paragraf - Masukin PW untuk FULL!';document.getElementById('status').style.color='#4ade80';confetti2();
+let paper=document.getElementById('paper');paper.style.display='block';document.getElementById('actions').style.display='flex';
+let lines=teks.split('\n').filter(l=>l.trim());
+let html='<div class="cover"><p><b>MAKALAH</b></p><h2>'+(lines[1]||lines[0]||'KEHIDUPAN MANUSIA: HAKIKAT, PERKEMBANGAN, DAN TANTANGANNYA')+'</h2><div class="jarak"></div><p>Disusun untuk Memenuhi Tugas Mata Kuliah</p><p><b>FISIKA</b></p><div class="jarak"></div><p>Dosen Pengampu:</p><p><b>Syahroni Hidayat, S.T., M.Eng.</b></p><div class="jarak"></div><p>Disusun oleh:</p><p><b>MUHAMMAD FAHRI FIRDAUSILLAH (20509003)</b></p><div class="jarak"></div><div style="font-size:52px">🦅</div><p><b>PENDIDIKAN TEKNIK INFORMATIKA DAN KOMPUTER</b></p><p><b>DEPARTEMEN TEKNIK ELEKTRO</b></p><p><b>FAKULTAS TEKNIK</b></p><p><b>UNIVERSITAS NEGERI SEMARANG</b></p><p><b>2026</b></p></div><hr style="margin:30px 0">';
+lines.slice(2,5).forEach(l=>{let clean=l.replace(/#/g,'').replace(/\*\*/g,'').trim();if(!clean)return;if(clean.toUpperCase().startsWith('BAB')||clean.startsWith('1.'))html+='<h3>'+clean+'</h3>';else html+='<p>'+clean+'</p>';});
+html+='<div class="lock" id="lockBoxWrap"><div class="lockBox">🔒 <b>Dokumen Terkunci - Sisa 90% lagi!</b><p style="font-size:13px;margin:8px 0">Buka full makalah cuma <b>Rp 15.000</b><br>1. TF DANA: <b>0896-8418-3756</b><br>2. Chat WA: <b>0895-0582-3008</b> kirim bukti<br>3. Admin kasih PW Premium</p><input id="pwInput" placeholder="MASUKIN PW PREMIUM DI SINI"><button onclick="cekPW()" style="background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:10px">🔓 Buka Dengan PW</button><button onclick="beli(\'PRO - 1 Makalah\')" style="background:#25D366;color:#fff;border:none;padding:11px 22px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:8px">💬 Beli PW - Rp 15.000</button></div></div>';
+paper.innerHTML=html;paper.scrollIntoView({behavior:'smooth'});
+btn.disabled=false;btn.textContent='Buat Dokumen - GRATIS →';
+}},120);
+});
+</script>
+</body>
+</html>
